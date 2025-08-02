@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Financial Assistant{% endblock %}
+
+{% block content %}
+<div class="dashboard-container pt-5">
+    <div class="container-fluid">
+        <!-- Welcome Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="welcome-card p-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1 class="display-6 fw-bold mb-2 text-white">
+                                Welcome back, {{ user.username }}!
+                            </h1>
+                            <p class="lead text-white-50 mb-0">
+                                Here's your financial overview for today, {{ moment().format('MMMM DD, YYYY') }}
+                            </p>
+                        </div>
+                        <div class="col-lg-4 text-end">
+                            <img src="https://pixabay.com/get/g1bab9d2fc0277e4433ec9e8a362bb9a2afafd3d6a193c68348bfd38297ae65d1971548f3b165c066395036d8245a613dee6591927ac4c97e93dbbf5092b17265_1280.jpg" 
+                                 alt="Dashboard Overview" 
+                                 class="dashboard-hero-image img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card-dashboard h-100">
+                    <div class="stat-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-value">$12,450</h3>
+                        <p class="stat-label">Total Balance</p>
+                        <small class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +2.5% from last month
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card-dashboard h-100">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-value">$8,320</h3>
+                        <p class="stat-label">Investments</p>
+                        <small class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +5.2% this week
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card-dashboard h-100">
+                    <div class="stat-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-value">$2,180</h3>
+                        <p class="stat-label">Monthly Expenses</p>
+                        <small class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i> -1.2% from target
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card-dashboard h-100">
+                    <div class="stat-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-value">$3,650</h3>
+                        <p class="stat-label">Savings Goal</p>
+                        <small class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 73% complete
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Row -->
+        <div class="row g-4">
+            <!-- Portfolio Overview -->
+            <div class="col-lg-8">
+                <div class="dashboard-card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-area me-2"></i>Portfolio Performance
+                        </h5>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                Last 30 days
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Last 7 days</a></li>
+                                <li><a class="dropdown-item" href="#">Last 30 days</a></li>
+                                <li><a class="dropdown-item" href="#">Last 90 days</a></li>
+                                <li><a class="dropdown-item" href="#">Last year</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <img src="https://pixabay.com/get/g2bf4205c01daf2459e8de542f0baadcad95d8990899bf7c980935e420bace824d9974ee579acbae5a677b958efecfb45b16ce6488ec96e9381745a6687bc7d7f_1280.jpg" 
+                                 alt="Investment Performance Chart" 
+                                 class="img-fluid rounded chart-placeholder">
+                            <div class="chart-overlay">
+                                <div class="chart-stats">
+                                    <div class="row text-center">
+                                        <div class="col-4">
+                                            <h6 class="text-success">+$450</h6>
+                                            <small>This Month</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <h6 class="text-primary">15.2%</h6>
+                                            <small>YTD Return</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <h6 class="text-info">$8,320</h6>
+                                            <small>Total Value</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="col-lg-4">
+                <div class="dashboard-card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-bolt me-2"></i>Quick Actions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-3">
+                            <button class="btn btn-primary btn-lg quick-action-btn">
+                                <i class="fas fa-plus me-2"></i>Add Transaction
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg quick-action-btn">
+                                <i class="fas fa-download me-2"></i>Export Data
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg quick-action-btn">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg quick-action-btn">
+                                <i class="fas fa-calculator me-2"></i>Budget Planner
+                            </button>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <img src="https://pixabay.com/get/gb2924607a5e95a0e1efbb02eb816411771ea3e6a842852f94a198f1e04315d8b1a3376e131b0fba989b5adfb125208bac4e6c5d7b8c184263f8de23a81ff6205_1280.jpg" 
+                                 alt="Banking Features" 
+                                 class="img-fluid rounded mb-2">
+                            <h6 class="fw-bold">Banking Integration</h6>
+                            <p class="small text-muted mb-2">Connect your bank accounts for automatic transaction tracking.</p>
+                            <button class="btn btn-sm btn-success">Connect Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions and Goals -->
+        <div class="row g-4 mt-4">
+            <!-- Recent Transactions -->
+            <div class="col-lg-7">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-history me-2"></i>Recent Transactions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="transaction-list">
+                            <div class="transaction-item">
+                                <div class="transaction-icon income">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h6 class="mb-1">Salary Deposit</h6>
+                                    <small class="text-muted">Today, 2:30 PM</small>
+                                </div>
+                                <div class="transaction-amount income">
+                                    +$3,200.00
+                                </div>
+                            </div>
+                            
+                            <div class="transaction-item">
+                                <div class="transaction-icon expense">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h6 class="mb-1">Grocery Store</h6>
+                                    <small class="text-muted">Yesterday, 6:45 PM</small>
+                                </div>
+                                <div class="transaction-amount expense">
+                                    -$125.80
+                                </div>
+                            </div>
+                            
+                            <div class="transaction-item">
+                                <div class="transaction-icon investment">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h6 class="mb-1">Stock Purchase</h6>
+                                    <small class="text-muted">2 days ago, 10:15 AM</small>
+                                </div>
+                                <div class="transaction-amount investment">
+                                    -$500.00
+                                </div>
+                            </div>
+                            
+                            <div class="transaction-item">
+                                <div class="transaction-icon expense">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h6 class="mb-1">Utility Bill</h6>
+                                    <small class="text-muted">3 days ago, 9:30 AM</small>
+                                </div>
+                                <div class="transaction-amount expense">
+                                    -$85.20
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <button class="btn btn-outline-primary">View All Transactions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Goals -->
+            <div class="col-lg-5">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-target me-2"></i>Financial Goals
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="goal-item mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0">Emergency Fund</h6>
+                                <span class="badge bg-success">73%</span>
+                            </div>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-success" style="width: 73%"></div>
+                            </div>
+                            <small class="text-muted">$3,650 of $5,000</small>
+                        </div>
+                        
+                        <div class="goal-item mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0">Vacation Fund</h6>
+                                <span class="badge bg-warning">45%</span>
+                            </div>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-warning" style="width: 45%"></div>
+                            </div>
+                            <small class="text-muted">$1,350 of $3,000</small>
+                        </div>
+                        
+                        <div class="goal-item mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0">House Down Payment</h6>
+                                <span class="badge bg-info">28%</span>
+                            </div>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-info" style="width: 28%"></div>
+                            </div>
+                            <small class="text-muted">$14,000 of $50,000</small>
+                        </div>
+                        
+                        <img src="https://pixabay.com/get/g21e43d6696fe87fcf07800395cf91fd9d4217f65ebd0ae68273375d4961233aafe00f5c14863bac5becfe0548134f7d6f174e4e3ebf6a3576c0a155aa6ab1463_1280.jpg" 
+                             alt="Financial Planning" 
+                             class="img-fluid rounded mb-3">
+                        
+                        <div class="text-center">
+                            <button class="btn btn-primary">Add New Goal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

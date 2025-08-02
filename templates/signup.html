@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - Financial Assistant{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-lg-10">
+                <div class="auth-card row g-0 shadow-lg">
+                    <!-- Left Side - Form -->
+                    <div class="col-lg-6">
+                        <div class="auth-form-container p-5">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-user-plus auth-icon"></i>
+                                <h2 class="fw-bold mb-2">Create Account</h2>
+                                <p class="text-muted">Start your financial journey today</p>
+                            </div>
+                            
+                            <form method="POST" class="auth-form">
+                                {{ form.hidden_tag() }}
+                                
+                                <div class="form-floating mb-3">
+                                    {{ form.username(class="form-control form-control-lg", placeholder="Username") }}
+                                    {{ form.username.label(class="form-label") }}
+                                    {% for error in form.username.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="form-floating mb-3">
+                                    {{ form.email(class="form-control form-control-lg", placeholder="Email") }}
+                                    {{ form.email.label(class="form-label") }}
+                                    {% for error in form.email.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="form-floating mb-3">
+                                    {{ form.password(class="form-control form-control-lg", placeholder="Password") }}
+                                    {{ form.password.label(class="form-label") }}
+                                    {% for error in form.password.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="form-floating mb-4">
+                                    {{ form.password2(class="form-control form-control-lg", placeholder="Confirm Password") }}
+                                    {{ form.password2.label(class="form-label") }}
+                                    {% for error in form.password2.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="d-grid mb-3">
+                                    {{ form.submit(class="btn btn-primary btn-lg auth-submit-btn") }}
+                                </div>
+                            </form>
+                            
+                            <div class="text-center">
+                                <p class="mb-0">Already have an account? 
+                                    <a href="{{ url_for('login') }}" class="text-primary fw-bold text-decoration-none">
+                                        Sign in here
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side - Image -->
+                    <div class="col-lg-6 d-none d-lg-block">
+                        <div class="auth-image-container">
+                            <img src="https://pixabay.com/get/ge1b8b1da9b3a3a3d657e53b13e6344e40723d899275e39384ec2a7c92125136c06943659cd9515dfe74fd55e3aff033b91e0b98267f787b83324124692b700a6_1280.jpg" 
+                                 alt="Financial Planning" 
+                                 class="auth-image">
+                            <div class="auth-overlay">
+                                <div class="auth-overlay-content">
+                                    <h3 class="text-white fw-bold">Join Us Today!</h3>
+                                    <p class="text-white-50">Create your account and start building your financial future with our professional tools.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
