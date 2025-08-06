@@ -3,6 +3,14 @@
 {% block title %}Professional Financial Assistant{% endblock %}
 
 {% block content %}
+  <div class="text-center">
+      <h1>Welcome to CashFlowPro</h1>
+      <p>Manage your income, expenses, and savings goals easily.</p>
+      <a class="btn btn-primary" href="{{ url_for('login') }}">Login</a>
+      <a class="btn btn-success" href="{{ url_for('signup') }}">Sign Up</a>
+  </div>
+
+
 <!-- Hero Section -->
 <section class="hero-section">
     <div class="hero-overlay"></div>
@@ -158,4 +166,4 @@
         </div>
     </div>
 </section>
-{% endblock %}
+{% endblock content %}
